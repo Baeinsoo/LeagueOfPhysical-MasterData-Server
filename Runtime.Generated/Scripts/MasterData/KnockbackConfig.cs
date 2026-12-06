@@ -57,6 +57,31 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
         CrackEnabled = _buf.ReadInt();
         CrackHitsToCollapse = _buf.ReadInt();
         CrackCollapseSeconds = _buf.ReadFloat();
+        ItemsEnabled = _buf.ReadInt();
+        ZoneRadiusScale = _buf.ReadFloat();
+        CapsuleStartCount = _buf.ReadInt();
+        CapsuleWaveFirstSeconds = _buf.ReadFloat();
+        CapsuleWaveIntervalSeconds = _buf.ReadFloat();
+        CapsuleWaveLastSeconds = _buf.ReadFloat();
+        CapsuleWaveCount = _buf.ReadInt();
+        CapsuleRadius = _buf.ReadFloat();
+        CapsuleEmptyChance = _buf.ReadFloat();
+        ItemWeightSpeed = _buf.ReadInt();
+        ItemWeightRange = _buf.ReadInt();
+        ItemWeightAmmo = _buf.ReadInt();
+        ItemWeightOneUp = _buf.ReadInt();
+        ItemWeightBomb = _buf.ReadInt();
+        ItemPickupRadius = _buf.ReadFloat();
+        ItemLifeSeconds = _buf.ReadFloat();
+        SpeedPerLevel = _buf.ReadFloat();
+        RangePerLevel = _buf.ReadFloat();
+        SuperGainHit = _buf.ReadInt();
+        SuperGainBomb = _buf.ReadInt();
+        SuperGainHurt = _buf.ReadInt();
+        SuperRadius = _buf.ReadFloat();
+        SuperWindupSeconds = _buf.ReadFloat();
+        SuperSpeedScale = _buf.ReadFloat();
+        OneUpInset = _buf.ReadFloat();
     }
 
     public static KnockbackConfig DeserializeKnockbackConfig(ByteBuf _buf)
@@ -228,6 +253,106 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
     /// crack_collapse_seconds
     /// </summary>
     public readonly float CrackCollapseSeconds;
+    /// <summary>
+    /// items_enabled
+    /// </summary>
+    public readonly int ItemsEnabled;
+    /// <summary>
+    /// zone_radius_scale
+    /// </summary>
+    public readonly float ZoneRadiusScale;
+    /// <summary>
+    /// capsule_start_count
+    /// </summary>
+    public readonly int CapsuleStartCount;
+    /// <summary>
+    /// capsule_wave_first_seconds
+    /// </summary>
+    public readonly float CapsuleWaveFirstSeconds;
+    /// <summary>
+    /// capsule_wave_interval_seconds
+    /// </summary>
+    public readonly float CapsuleWaveIntervalSeconds;
+    /// <summary>
+    /// capsule_wave_last_seconds
+    /// </summary>
+    public readonly float CapsuleWaveLastSeconds;
+    /// <summary>
+    /// capsule_wave_count
+    /// </summary>
+    public readonly int CapsuleWaveCount;
+    /// <summary>
+    /// capsule_radius
+    /// </summary>
+    public readonly float CapsuleRadius;
+    /// <summary>
+    /// capsule_empty_chance
+    /// </summary>
+    public readonly float CapsuleEmptyChance;
+    /// <summary>
+    /// item_weight_speed
+    /// </summary>
+    public readonly int ItemWeightSpeed;
+    /// <summary>
+    /// item_weight_range
+    /// </summary>
+    public readonly int ItemWeightRange;
+    /// <summary>
+    /// item_weight_ammo
+    /// </summary>
+    public readonly int ItemWeightAmmo;
+    /// <summary>
+    /// item_weight_one_up
+    /// </summary>
+    public readonly int ItemWeightOneUp;
+    /// <summary>
+    /// item_weight_bomb
+    /// </summary>
+    public readonly int ItemWeightBomb;
+    /// <summary>
+    /// item_pickup_radius
+    /// </summary>
+    public readonly float ItemPickupRadius;
+    /// <summary>
+    /// item_life_seconds
+    /// </summary>
+    public readonly float ItemLifeSeconds;
+    /// <summary>
+    /// speed_per_level
+    /// </summary>
+    public readonly float SpeedPerLevel;
+    /// <summary>
+    /// range_per_level
+    /// </summary>
+    public readonly float RangePerLevel;
+    /// <summary>
+    /// super_gain_hit
+    /// </summary>
+    public readonly int SuperGainHit;
+    /// <summary>
+    /// super_gain_bomb
+    /// </summary>
+    public readonly int SuperGainBomb;
+    /// <summary>
+    /// super_gain_hurt
+    /// </summary>
+    public readonly int SuperGainHurt;
+    /// <summary>
+    /// super_radius
+    /// </summary>
+    public readonly float SuperRadius;
+    /// <summary>
+    /// super_windup_seconds
+    /// </summary>
+    public readonly float SuperWindupSeconds;
+    /// <summary>
+    /// super_speed_scale
+    /// </summary>
+    public readonly float SuperSpeedScale;
+    /// <summary>
+    /// one_up_inset
+    /// </summary>
+    public readonly float OneUpInset;
    
     public const int __ID__ = 1940728509;
     public override int GetTypeId() => __ID__;
@@ -280,6 +405,31 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
         + "crackEnabled:" + CrackEnabled + ","
         + "crackHitsToCollapse:" + CrackHitsToCollapse + ","
         + "crackCollapseSeconds:" + CrackCollapseSeconds + ","
+        + "itemsEnabled:" + ItemsEnabled + ","
+        + "zoneRadiusScale:" + ZoneRadiusScale + ","
+        + "capsuleStartCount:" + CapsuleStartCount + ","
+        + "capsuleWaveFirstSeconds:" + CapsuleWaveFirstSeconds + ","
+        + "capsuleWaveIntervalSeconds:" + CapsuleWaveIntervalSeconds + ","
+        + "capsuleWaveLastSeconds:" + CapsuleWaveLastSeconds + ","
+        + "capsuleWaveCount:" + CapsuleWaveCount + ","
+        + "capsuleRadius:" + CapsuleRadius + ","
+        + "capsuleEmptyChance:" + CapsuleEmptyChance + ","
+        + "itemWeightSpeed:" + ItemWeightSpeed + ","
+        + "itemWeightRange:" + ItemWeightRange + ","
+        + "itemWeightAmmo:" + ItemWeightAmmo + ","
+        + "itemWeightOneUp:" + ItemWeightOneUp + ","
+        + "itemWeightBomb:" + ItemWeightBomb + ","
+        + "itemPickupRadius:" + ItemPickupRadius + ","
+        + "itemLifeSeconds:" + ItemLifeSeconds + ","
+        + "speedPerLevel:" + SpeedPerLevel + ","
+        + "rangePerLevel:" + RangePerLevel + ","
+        + "superGainHit:" + SuperGainHit + ","
+        + "superGainBomb:" + SuperGainBomb + ","
+        + "superGainHurt:" + SuperGainHurt + ","
+        + "superRadius:" + SuperRadius + ","
+        + "superWindupSeconds:" + SuperWindupSeconds + ","
+        + "superSpeedScale:" + SuperSpeedScale + ","
+        + "oneUpInset:" + OneUpInset + ","
         + "}";
     }
 }
