@@ -69,8 +69,9 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
         ItemWeightSpeed = _buf.ReadInt();
         ItemWeightRange = _buf.ReadInt();
         ItemWeightAmmo = _buf.ReadInt();
-        ItemWeightOneUp = _buf.ReadInt();
         ItemWeightBomb = _buf.ReadInt();
+        ItemWeightSpread = _buf.ReadInt();
+        ItemWeightShield = _buf.ReadInt();
         ItemPickupRadius = _buf.ReadFloat();
         ItemLifeSeconds = _buf.ReadFloat();
         SpeedPerLevel = _buf.ReadFloat();
@@ -81,7 +82,8 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
         SuperRadius = _buf.ReadFloat();
         SuperWindupSeconds = _buf.ReadFloat();
         SuperSpeedScale = _buf.ReadFloat();
-        OneUpInset = _buf.ReadFloat();
+        SpreadAngleDegrees = _buf.ReadFloat();
+        ItemOverflowGauge = _buf.ReadInt();
     }
 
     public static KnockbackConfig DeserializeKnockbackConfig(ByteBuf _buf)
@@ -302,13 +304,17 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
     /// </summary>
     public readonly int ItemWeightAmmo;
     /// <summary>
-    /// item_weight_one_up
-    /// </summary>
-    public readonly int ItemWeightOneUp;
-    /// <summary>
     /// item_weight_bomb
     /// </summary>
     public readonly int ItemWeightBomb;
+    /// <summary>
+    /// item_weight_spread
+    /// </summary>
+    public readonly int ItemWeightSpread;
+    /// <summary>
+    /// item_weight_shield
+    /// </summary>
+    public readonly int ItemWeightShield;
     /// <summary>
     /// item_pickup_radius
     /// </summary>
@@ -350,9 +356,13 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
     /// </summary>
     public readonly float SuperSpeedScale;
     /// <summary>
-    /// one_up_inset
+    /// spread_angle_degrees
     /// </summary>
-    public readonly float OneUpInset;
+    public readonly float SpreadAngleDegrees;
+    /// <summary>
+    /// item_overflow_gauge
+    /// </summary>
+    public readonly int ItemOverflowGauge;
    
     public const int __ID__ = 1940728509;
     public override int GetTypeId() => __ID__;
@@ -417,8 +427,9 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
         + "itemWeightSpeed:" + ItemWeightSpeed + ","
         + "itemWeightRange:" + ItemWeightRange + ","
         + "itemWeightAmmo:" + ItemWeightAmmo + ","
-        + "itemWeightOneUp:" + ItemWeightOneUp + ","
         + "itemWeightBomb:" + ItemWeightBomb + ","
+        + "itemWeightSpread:" + ItemWeightSpread + ","
+        + "itemWeightShield:" + ItemWeightShield + ","
         + "itemPickupRadius:" + ItemPickupRadius + ","
         + "itemLifeSeconds:" + ItemLifeSeconds + ","
         + "speedPerLevel:" + SpeedPerLevel + ","
@@ -429,7 +440,8 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
         + "superRadius:" + SuperRadius + ","
         + "superWindupSeconds:" + SuperWindupSeconds + ","
         + "superSpeedScale:" + SuperSpeedScale + ","
-        + "oneUpInset:" + OneUpInset + ","
+        + "spreadAngleDegrees:" + SpreadAngleDegrees + ","
+        + "itemOverflowGauge:" + ItemOverflowGauge + ","
         + "}";
     }
 }
