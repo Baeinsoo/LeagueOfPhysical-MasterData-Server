@@ -40,6 +40,9 @@ public sealed partial class FlappyConfig : Luban.BeanBase
         AirflowRiseCap = _buf.ReadFloat();
         ShaftGravityMult = _buf.ReadFloat();
         BodyLength = _buf.ReadFloat();
+        HeadRadius = _buf.ReadFloat();
+        HeadUp = _buf.ReadFloat();
+        HeadBack = _buf.ReadFloat();
     }
 
     public static FlappyConfig DeserializeFlappyConfig(ByteBuf _buf)
@@ -143,6 +146,18 @@ public sealed partial class FlappyConfig : Luban.BeanBase
     /// body_length
     /// </summary>
     public readonly float BodyLength;
+    /// <summary>
+    /// head_radius
+    /// </summary>
+    public readonly float HeadRadius;
+    /// <summary>
+    /// head_up
+    /// </summary>
+    public readonly float HeadUp;
+    /// <summary>
+    /// head_back
+    /// </summary>
+    public readonly float HeadBack;
    
     public const int __ID__ = 1154294080;
     public override int GetTypeId() => __ID__;
@@ -178,6 +193,9 @@ public sealed partial class FlappyConfig : Luban.BeanBase
         + "airflowRiseCap:" + AirflowRiseCap + ","
         + "shaftGravityMult:" + ShaftGravityMult + ","
         + "bodyLength:" + BodyLength + ","
+        + "headRadius:" + HeadRadius + ","
+        + "headUp:" + HeadUp + ","
+        + "headBack:" + HeadBack + ","
         + "}";
     }
 }
