@@ -34,7 +34,6 @@ public sealed partial class SkydiveConfig : Luban.BeanBase
         StaminaMax = _buf.ReadFloat();
         GlideDrain = _buf.ReadFloat();
         GroundRecover = _buf.ReadFloat();
-        EmergencyGlideTime = _buf.ReadFloat();
         GroundMoveSpeed = _buf.ReadFloat();
         GroundAccel = _buf.ReadFloat();
         JumpPower = _buf.ReadFloat();
@@ -125,10 +124,6 @@ public sealed partial class SkydiveConfig : Luban.BeanBase
     /// </summary>
     public readonly float GroundRecover;
     /// <summary>
-    /// emergency_glide_time
-    /// </summary>
-    public readonly float EmergencyGlideTime;
-    /// <summary>
     /// ground_move_speed
     /// </summary>
     public readonly float GroundMoveSpeed;
@@ -197,7 +192,6 @@ public sealed partial class SkydiveConfig : Luban.BeanBase
         + "staminaMax:" + StaminaMax + ","
         + "glideDrain:" + GlideDrain + ","
         + "groundRecover:" + GroundRecover + ","
-        + "emergencyGlideTime:" + EmergencyGlideTime + ","
         + "groundMoveSpeed:" + GroundMoveSpeed + ","
         + "groundAccel:" + GroundAccel + ","
         + "jumpPower:" + JumpPower + ","
