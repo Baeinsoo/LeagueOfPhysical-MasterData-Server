@@ -45,6 +45,8 @@ public sealed partial class SkydiveConfig : Luban.BeanBase
         LandingLethalSpeed = _buf.ReadFloat();
         Restitution = _buf.ReadFloat();
         DownedSeconds = _buf.ReadFloat();
+        LandingStumbleSpeed = _buf.ReadFloat();
+        StumbleSeconds = _buf.ReadFloat();
     }
 
     public static SkydiveConfig DeserializeSkydiveConfig(ByteBuf _buf)
@@ -168,6 +170,14 @@ public sealed partial class SkydiveConfig : Luban.BeanBase
     /// downed_seconds
     /// </summary>
     public readonly float DownedSeconds;
+    /// <summary>
+    /// landing_stumble_speed
+    /// </summary>
+    public readonly float LandingStumbleSpeed;
+    /// <summary>
+    /// stumble_seconds
+    /// </summary>
+    public readonly float StumbleSeconds;
    
     public const int __ID__ = 1641672215;
     public override int GetTypeId() => __ID__;
@@ -208,6 +218,8 @@ public sealed partial class SkydiveConfig : Luban.BeanBase
         + "landingLethalSpeed:" + LandingLethalSpeed + ","
         + "restitution:" + Restitution + ","
         + "downedSeconds:" + DownedSeconds + ","
+        + "landingStumbleSpeed:" + LandingStumbleSpeed + ","
+        + "stumbleSeconds:" + StumbleSeconds + ","
         + "}";
     }
 }
