@@ -42,6 +42,7 @@ namespace LOP.MasterData.Tests
 
             foreach (var target in tables.TbArcheryTarget.DataList)
             {
+                if (target.Code.StartsWith("AppleMan")) { continue; }   // 띠 없이 점수 하나로 센다
                 var edges = new List<float>();
                 foreach (var ring in tables.TbArcheryRing.DataList)
                 {
