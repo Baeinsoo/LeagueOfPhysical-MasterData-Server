@@ -19,6 +19,9 @@ namespace LOP.MasterData.Tests
         //  원본: LOP.ArcheryTargetMotion.MinSpinRadiusRatio = 0.2f
         private const float MinSpinRadiusRatio = 0.2f;
 
+        //  사과맨(사과·몸)은 무작위로 뽑히지 않고 규칙이 직접 세우는 과녁이라 표적 표의 규칙을 따르지 않는다. 띠 없이 점수 하나로 센다.
+        private static bool IsAppleMan(ArcheryTargetKind k) => k.Code.StartsWith("AppleMan");
+
         private static Tables LoadTables()
         {
             string dir = Path.GetFullPath(StreamingAssetsRelative);
@@ -88,7 +91,7 @@ namespace LOP.MasterData.Tests
         [Test]
         public void 투석기_표적은_일반_넷_대박_둘_금지물_셋이다()
         {
-            var kinds = LoadTables().TbArcheryTarget.DataList.Where(k => k.DistanceMaxM > 0f).ToList();
+            var kinds = LoadTables().TbArcheryTarget.DataList.Where(k => k.DistanceMaxM > 0f && !IsAppleMan(k)).ToList();
             CollectionAssert.AreEquivalent(new[] { "WaterBalloon", "Watermelon", "Plate", "Rocket" },
                 kinds.Where(k => !k.IsTrap && !k.IsJackpot).Select(k => k.Code));
             CollectionAssert.AreEquivalent(new[] { "GoldenBell", "Pinata" }, kinds.Where(k => k.IsJackpot).Select(k => k.Code));
@@ -102,11 +105,30 @@ namespace LOP.MasterData.Tests
         }
 
         [Test]
+        public void 사과맨_값이_spec과_같다()
+        {
+            var t = LoadTables();
+            var apple = t.TbArcheryTarget.DataList.First(x => x.Code == "AppleManApple");
+            var body = t.TbArcheryTarget.DataList.First(x => x.Code == "AppleManBody");
+            Assert.AreEqual(5, apple.Points); Assert.AreEqual(0.4f, apple.Radius, 1e-5f);
+            Assert.AreEqual(-4, body.Points); Assert.AreEqual(0.65f, body.Radius, 1e-5f);
+            Assert.IsTrue(body.IsTrap); Assert.IsFalse(apple.IsTrap); Assert.IsFalse(apple.IsJackpot);
+            Assert.AreEqual(100, body.StunTicks, "사격 금지 2초");
+            Assert.AreEqual(2f, body.HeightMinM, 1e-5f);
+            foreach (var k in new[] { apple, body })
+            {
+                Assert.AreEqual(0, k.Weight, k.Code + "는 무작위로 뽑히면 안 된다");
+                Assert.AreEqual(150, k.LifeTicks, k.Code + " 3초");
+                Assert.IsFalse(t.TbArcheryRing.DataList.Any(r => r.TargetId == k.Id), k.Code + "는 띠가 없다 — 있으면 띠 점수가 이긴다");
+            }
+        }
+
+        [Test]
         public void 투석기_표적의_띠_점수가_표적_점수와_같다()
         {
             //  판정은 띠가 있으면 띠 점수를 쓴다(LOP.ArcheryHitRules) — 표적 점수만 고치고 띠를 안 고치면 실제 벌점은 옛 값이다.
             var t = LoadTables();
-            foreach (var k in t.TbArcheryTarget.DataList.Where(x => x.DistanceMaxM > 0f))
+            foreach (var k in t.TbArcheryTarget.DataList.Where(x => x.DistanceMaxM > 0f && !IsAppleMan(x)))
             {
                 var rings = t.TbArcheryRing.DataList.Where(r => r.TargetId == k.Id).ToList();
                 Assert.IsNotEmpty(rings, k.Code + "의 띠가 없다");
@@ -140,7 +162,7 @@ namespace LOP.MasterData.Tests
         [Test]
         public void 움직임_칸이_spec과_같다()
         {
-            var t = LoadTables().TbArcheryTarget.DataList.Where(x => x.DistanceMaxM > 0f).ToDictionary(x => x.Code);
+            var t = LoadTables().TbArcheryTarget.DataList.Where(x => x.DistanceMaxM > 0f && !IsAppleMan(x)).ToDictionary(x => x.Code);
             Assert.AreEqual(0.6f, t["WaterBalloon"].BobAmpM, 1e-5f, "물풍선 출렁 ±0.6 m");
             Assert.That(t["WaterBalloon"].BobHz, Is.InRange(0.45f, 0.55f), "물풍선 초당 약 0.5회");
             Assert.AreEqual(3f, t["Watermelon"].ArcMinM, 1e-5f); Assert.AreEqual(4.5f, t["Watermelon"].ArcMaxM, 1e-5f);
