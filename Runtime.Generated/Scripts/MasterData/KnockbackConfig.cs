@@ -86,6 +86,13 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
         ItemOverflowGauge = _buf.ReadInt();
         CapsuleStartSeconds = _buf.ReadFloat();
         CapsuleDropWarnSeconds = _buf.ReadFloat();
+        CapsuleLifeSeconds = _buf.ReadFloat();
+        ItemWeightGlove = _buf.ReadInt();
+        ItemWeightRapid = _buf.ReadInt();
+        GloveRadiusPerLevel = _buf.ReadFloat();
+        GloveForcePerLevel = _buf.ReadFloat();
+        RapidSeconds = _buf.ReadFloat();
+        RapidReloadSeconds = _buf.ReadFloat();
     }
 
     public static KnockbackConfig DeserializeKnockbackConfig(ByteBuf _buf)
@@ -373,6 +380,34 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
     /// capsule_drop_warn_seconds
     /// </summary>
     public readonly float CapsuleDropWarnSeconds;
+    /// <summary>
+    /// capsule_life_seconds
+    /// </summary>
+    public readonly float CapsuleLifeSeconds;
+    /// <summary>
+    /// item_weight_glove
+    /// </summary>
+    public readonly int ItemWeightGlove;
+    /// <summary>
+    /// item_weight_rapid
+    /// </summary>
+    public readonly int ItemWeightRapid;
+    /// <summary>
+    /// glove_radius_per_level
+    /// </summary>
+    public readonly float GloveRadiusPerLevel;
+    /// <summary>
+    /// glove_force_per_level
+    /// </summary>
+    public readonly float GloveForcePerLevel;
+    /// <summary>
+    /// rapid_seconds
+    /// </summary>
+    public readonly float RapidSeconds;
+    /// <summary>
+    /// rapid_reload_seconds
+    /// </summary>
+    public readonly float RapidReloadSeconds;
    
     public const int __ID__ = 1940728509;
     public override int GetTypeId() => __ID__;
@@ -454,6 +489,13 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
         + "itemOverflowGauge:" + ItemOverflowGauge + ","
         + "capsuleStartSeconds:" + CapsuleStartSeconds + ","
         + "capsuleDropWarnSeconds:" + CapsuleDropWarnSeconds + ","
+        + "capsuleLifeSeconds:" + CapsuleLifeSeconds + ","
+        + "itemWeightGlove:" + ItemWeightGlove + ","
+        + "itemWeightRapid:" + ItemWeightRapid + ","
+        + "gloveRadiusPerLevel:" + GloveRadiusPerLevel + ","
+        + "gloveForcePerLevel:" + GloveForcePerLevel + ","
+        + "rapidSeconds:" + RapidSeconds + ","
+        + "rapidReloadSeconds:" + RapidReloadSeconds + ","
         + "}";
     }
 }
