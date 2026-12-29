@@ -54,6 +54,9 @@ public sealed partial class ArcheryConfig : Luban.BeanBase
         TargetLifeTicks = _buf.ReadInt();
         TrapChance = _buf.ReadFloat();
         JackpotChance = _buf.ReadFloat();
+        ShakeSettleDegrees = _buf.ReadFloat();
+        ShakeSettleFromS = _buf.ReadFloat();
+        ShakeSettleEndS = _buf.ReadFloat();
     }
 
     public static ArcheryConfig DeserializeArcheryConfig(ByteBuf _buf)
@@ -213,6 +216,18 @@ public sealed partial class ArcheryConfig : Luban.BeanBase
     /// jackpot_chance
     /// </summary>
     public readonly float JackpotChance;
+    /// <summary>
+    /// shake_settle_degrees
+    /// </summary>
+    public readonly float ShakeSettleDegrees;
+    /// <summary>
+    /// shake_settle_from_s
+    /// </summary>
+    public readonly float ShakeSettleFromS;
+    /// <summary>
+    /// shake_settle_end_s
+    /// </summary>
+    public readonly float ShakeSettleEndS;
    
     public const int __ID__ = 157521944;
     public override int GetTypeId() => __ID__;
@@ -262,6 +277,9 @@ public sealed partial class ArcheryConfig : Luban.BeanBase
         + "targetLifeTicks:" + TargetLifeTicks + ","
         + "trapChance:" + TrapChance + ","
         + "jackpotChance:" + JackpotChance + ","
+        + "shakeSettleDegrees:" + ShakeSettleDegrees + ","
+        + "shakeSettleFromS:" + ShakeSettleFromS + ","
+        + "shakeSettleEndS:" + ShakeSettleEndS + ","
         + "}";
     }
 }

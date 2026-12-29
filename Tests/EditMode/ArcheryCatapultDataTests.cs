@@ -53,14 +53,11 @@ namespace LOP.MasterData.Tests
         }
 
         [Test]
-        public void 투석기_맵은_활쏘기_모드에_한_발_승부와_같은_씬이다()
+        public void 투석기_맵은_목록에서_내렸고_활쏘기는_물풍선_양궁_하나다()
         {
-            var t = LoadTables();
-            var map = t.TbMap.GetOrDefault(13);
-            Assert.IsNotNull(map);
-            Assert.AreEqual("archery_catapult", map.Code);
-            Assert.AreEqual(5, map.GameModeId);
-            Assert.AreEqual(t.TbMap.GetOrDefault(7).ScenePath, map.ScenePath);
+            var maps = LoadTables().TbMap;
+            Assert.IsNull(maps.GetOrDefault(13));
+            Assert.AreEqual(1, System.Linq.Enumerable.Count(maps.DataList, m => m.GameModeId == 5));
         }
 
         //  3차 spec 표(반지름, 점수, 거리대, 가로 속도대). 2차에서 바뀐 것: 종 초속 5~5.8, 피냐타 옆 흐름 없음, 금지물 −4.
