@@ -57,6 +57,9 @@ public sealed partial class ArcheryConfig : Luban.BeanBase
         ShakeSettleDegrees = _buf.ReadFloat();
         ShakeSettleFromS = _buf.ReadFloat();
         ShakeSettleEndS = _buf.ReadFloat();
+        ShakeYawHz = _buf.ReadFloat();
+        ShakePitchHz = _buf.ReadFloat();
+        ShakePitchRatio = _buf.ReadFloat();
     }
 
     public static ArcheryConfig DeserializeArcheryConfig(ByteBuf _buf)
@@ -228,6 +231,18 @@ public sealed partial class ArcheryConfig : Luban.BeanBase
     /// shake_settle_end_s
     /// </summary>
     public readonly float ShakeSettleEndS;
+    /// <summary>
+    /// shake_yaw_hz
+    /// </summary>
+    public readonly float ShakeYawHz;
+    /// <summary>
+    /// shake_pitch_hz
+    /// </summary>
+    public readonly float ShakePitchHz;
+    /// <summary>
+    /// shake_pitch_ratio
+    /// </summary>
+    public readonly float ShakePitchRatio;
    
     public const int __ID__ = 157521944;
     public override int GetTypeId() => __ID__;
@@ -280,6 +295,9 @@ public sealed partial class ArcheryConfig : Luban.BeanBase
         + "shakeSettleDegrees:" + ShakeSettleDegrees + ","
         + "shakeSettleFromS:" + ShakeSettleFromS + ","
         + "shakeSettleEndS:" + ShakeSettleEndS + ","
+        + "shakeYawHz:" + ShakeYawHz + ","
+        + "shakePitchHz:" + ShakePitchHz + ","
+        + "shakePitchRatio:" + ShakePitchRatio + ","
         + "}";
     }
 }
