@@ -26,6 +26,9 @@ public sealed partial class ArcheryRange : Luban.BeanBase
         FaceRadiusM = _buf.ReadFloat();
         WindMps2 = _buf.ReadFloat();
         PointsMultiplier = _buf.ReadInt();
+        VerticalSpanM = _buf.ReadFloat();
+        VerticalPeriodS = _buf.ReadFloat();
+        ShuffleGroup = _buf.ReadInt();
     }
 
     public static ArcheryRange DeserializeArcheryRange(ByteBuf _buf)
@@ -73,6 +76,18 @@ public sealed partial class ArcheryRange : Luban.BeanBase
     /// points_multiplier
     /// </summary>
     public readonly int PointsMultiplier;
+    /// <summary>
+    /// vertical_span_m
+    /// </summary>
+    public readonly float VerticalSpanM;
+    /// <summary>
+    /// vertical_period_s
+    /// </summary>
+    public readonly float VerticalPeriodS;
+    /// <summary>
+    /// shuffle_group
+    /// </summary>
+    public readonly int ShuffleGroup;
    
     public const int __ID__ = 1403990439;
     public override int GetTypeId() => __ID__;
@@ -94,6 +109,9 @@ public sealed partial class ArcheryRange : Luban.BeanBase
         + "faceRadiusM:" + FaceRadiusM + ","
         + "windMps2:" + WindMps2 + ","
         + "pointsMultiplier:" + PointsMultiplier + ","
+        + "verticalSpanM:" + VerticalSpanM + ","
+        + "verticalPeriodS:" + VerticalPeriodS + ","
+        + "shuffleGroup:" + ShuffleGroup + ","
         + "}";
     }
 }

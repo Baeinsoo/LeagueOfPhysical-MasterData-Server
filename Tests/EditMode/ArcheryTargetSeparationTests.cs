@@ -205,6 +205,12 @@ namespace LOP.MasterData.Tests
 
             foreach (var row in tables.TbArcheryRange.DataList)
             {
+                if (row.VerticalSpanM > 0f)
+                {
+                    Assert.Greater(row.VerticalPeriodS, 0f, $"줄 {row.Id}: 오르내리는 폭만 있고 시간이 없다");
+                    //  사인파라 가운데를 지날 때 가장 빠르다 — 속도 = π x 폭 / 시간.
+                    Assert.Less(Mathf.PI * row.VerticalSpanM / row.VerticalPeriodS * TickSeconds, 0.2f, $"줄 {row.Id}");
+                }
                 if (row.LateralSpanM <= 0f) { continue; }   // 안 흔드는 자리는 잴 것이 없다
 
                 var config = tables.TbArcheryConfig.GetOrDefault(row.MapId);
