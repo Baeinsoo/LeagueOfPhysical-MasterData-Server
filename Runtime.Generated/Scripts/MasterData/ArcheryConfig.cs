@@ -62,6 +62,11 @@ public sealed partial class ArcheryConfig : Luban.BeanBase
         ShakePitchRatio = _buf.ReadFloat();
         ShakeFaceDegrees = _buf.ReadFloat();
         TenPushSteps = _buf.ReadInt();
+        StartStepsBase = _buf.ReadInt();
+        MaxLossSteps = _buf.ReadInt();
+        FinalFromRound = _buf.ReadInt();
+        FinalExtraSteps = _buf.ReadInt();
+        SoloTargetPoints = _buf.ReadInt();
     }
 
     public static ArcheryConfig DeserializeArcheryConfig(ByteBuf _buf)
@@ -253,6 +258,26 @@ public sealed partial class ArcheryConfig : Luban.BeanBase
     /// ten_push_steps
     /// </summary>
     public readonly int TenPushSteps;
+    /// <summary>
+    /// start_steps_base
+    /// </summary>
+    public readonly int StartStepsBase;
+    /// <summary>
+    /// max_loss_steps
+    /// </summary>
+    public readonly int MaxLossSteps;
+    /// <summary>
+    /// final_from_round
+    /// </summary>
+    public readonly int FinalFromRound;
+    /// <summary>
+    /// final_extra_steps
+    /// </summary>
+    public readonly int FinalExtraSteps;
+    /// <summary>
+    /// solo_target_points
+    /// </summary>
+    public readonly int SoloTargetPoints;
    
     public const int __ID__ = 157521944;
     public override int GetTypeId() => __ID__;
@@ -310,6 +335,11 @@ public sealed partial class ArcheryConfig : Luban.BeanBase
         + "shakePitchRatio:" + ShakePitchRatio + ","
         + "shakeFaceDegrees:" + ShakeFaceDegrees + ","
         + "tenPushSteps:" + TenPushSteps + ","
+        + "startStepsBase:" + StartStepsBase + ","
+        + "maxLossSteps:" + MaxLossSteps + ","
+        + "finalFromRound:" + FinalFromRound + ","
+        + "finalExtraSteps:" + FinalExtraSteps + ","
+        + "soloTargetPoints:" + SoloTargetPoints + ","
         + "}";
     }
 }

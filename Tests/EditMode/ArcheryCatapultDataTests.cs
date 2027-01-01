@@ -53,11 +53,11 @@ namespace LOP.MasterData.Tests
         }
 
         [Test]
-        public void 투석기_맵은_목록에서_내렸고_활쏘기는_물풍선_양궁_하나다()
+        public void 투석기_맵은_목록에서_내렸고_활쏘기는_절벽_양궁_두_맵이다()
         {
             var maps = LoadTables().TbMap;
             Assert.IsNull(maps.GetOrDefault(13));
-            Assert.AreEqual(1, System.Linq.Enumerable.Count(maps.DataList, m => m.GameModeId == 5));
+            CollectionAssert.AreEquivalent(new[] { 7, 28 }, maps.DataList.Where(m => m.GameModeId == 5).Select(m => m.Id));
         }
 
         //  3차 spec 표(반지름, 점수, 거리대, 가로 속도대). 2차에서 바뀐 것: 종 초속 5~5.8, 피냐타 옆 흐름 없음, 금지물 −4.
