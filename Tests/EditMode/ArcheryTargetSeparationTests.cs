@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Luban;
 using NUnit.Framework;
 using UnityEngine;
@@ -13,7 +14,7 @@ namespace LOP.MasterData.Tests
     /// (<see cref="FlappyConfigColumnOrderTests"/>와 같은 방식 — 값은 배포물에서 읽는다).
     ///
     /// <para>2026-10-16에 원형 사대(5)·양궁 사거리(6) 맵을 지우면서 웨이브 과녁(공)과 그 검사들도 함께
-    /// 뺐다. 지금 남은 활쏘기 맵은 한 발 승부(7) 하나다. 클래스 이름은 옛 웨이브 간격 검사에서 왔다.</para>
+    /// 뺐다. 지금 남은 활쏘기 맵은 절벽 양궁 둘(7·28)이다. 클래스 이름은 옛 웨이브 간격 검사에서 왔다.</para>
     /// </summary>
     public class ArcheryTargetSeparationTests
     {
@@ -42,7 +43,6 @@ namespace LOP.MasterData.Tests
 
             foreach (var target in tables.TbArcheryTarget.DataList)
             {
-                if (target.Code.StartsWith("AppleMan")) { continue; }   // 띠 없이 점수 하나로 센다
                 var edges = new List<float>();
                 foreach (var ring in tables.TbArcheryRing.DataList)
                 {
@@ -80,6 +80,14 @@ namespace LOP.MasterData.Tests
             Assert.Greater(checked_, 0, "활쏘기 맵이 하나도 없다 — TbMap의 game_mode_id 연결을 확인할 것");
         }
 
+        [Test]
+        public void 활쏘기는_절벽_양궁_두_맵이고_지운_맵의_설정이_없다()
+        {
+            var tables = LoadTables();
+            CollectionAssert.AreEquivalent(new[] { 7, 28 }, tables.TbMap.DataList.Where(m => m.GameModeId == 5).Select(m => m.Id));
+            CollectionAssert.AreEquivalent(new[] { 7, 28 }, tables.TbArcheryConfig.DataList.Select(c => c.Id));
+        }
+
         //  사거리(1)·한 발 승부(2) 코스는 #ArcheryRange의 자리 줄로 과녁을 띄운다. 줄이 없으면
         //  방이 뜨는 순간 ArcheryConfigProvider가 예외를 던진다 — 여기서 먼저 막는다.
         [Test]
@@ -90,7 +98,7 @@ namespace LOP.MasterData.Tests
 
             foreach (var config in tables.TbArcheryConfig.DataList)
             {
-                //  자리 줄을 쓰는 것은 사거리(1)·한 발 승부(2)뿐이다 — 웨이브(0)·투석기(3)는 건너뛴다.
+                //  자리 줄을 쓰는 것은 사거리(1)·한 발 승부(2)뿐이다 — 웨이브(0)는 건너뛴다.
                 if (config.CourseKind != 1 && config.CourseKind != 2) { continue; }
                 checkedMaps++;
 
@@ -120,7 +128,7 @@ namespace LOP.MasterData.Tests
 
             foreach (var config in tables.TbArcheryConfig.DataList)
             {
-                //  자리 줄을 쓰는 것은 사거리(1)·한 발 승부(2)뿐이다 — 웨이브(0)·투석기(3)는 건너뛴다.
+                //  자리 줄을 쓰는 것은 사거리(1)·한 발 승부(2)뿐이다 — 웨이브(0)는 건너뛴다.
                 if (config.CourseKind != 1 && config.CourseKind != 2) { continue; }
                 checkedMaps++;
 
